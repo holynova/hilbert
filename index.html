@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>希尔伯特曲线生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>希尔伯特曲线生成器</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="order">阶数 (1-8):</label>
+                <input type="range" id="order" min="1" max="8" value="4">
+                <span id="order-value">4</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="speed">绘制速度:</label>
+                <select id="speed">
+                    <option value="0">立即</option>
+                    <option value="1">非常快</option>
+                    <option value="5">快</option>
+                    <option value="20" selected>中速</option>
+                    <option value="100">慢</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="color">线条颜色:</label>
+                <input type="color" id="color" value="#2563eb">
+            </div>
+            
+            <div class="control-group">
+                <label for="lineWidth">线条宽度:</label>
+                <input type="range" id="lineWidth" min="1" max="10" value="2">
+                <span id="lineWidth-value">2</span>
+            </div>
+            
+            <div class="buttons">
+                <button id="drawBtn">绘制</button>
+                <button id="clearBtn">清除</button>
+                <button id="animateBtn">动画</button>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <canvas id="hilbertCanvas" width="600" height="600"></canvas>
+        </div>
+        
+        <div class="info">
+            <p>希尔伯特曲线是一种分形曲线，通过不断迭代生成。每一阶的曲线都会填满整个空间。</p>
+            <p>当前点数: <span id="pointCount">0</span></p>
+        </div>
+    </div>
+
+    <script src="hilbert.js"></script>
+</body>
+</html>
