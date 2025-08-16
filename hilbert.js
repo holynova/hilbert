@@ -47,13 +47,26 @@ class HilbertCurve {
         
         this.hilbert2D(order, 0, 0, size, 0, 0, size, points);
         
-        // 将点缩放到画布大小
-        const padding = 50;
-        const scale = (this.canvas.width - 2 * padding) / (size - 1);
+        // 获取画布实际显示尺寸（考虑高DPI）
+        const rect = this.canvas.getBoundingClientRect();
+        const displayWidth = rect.width;
+        const displayHeight = rect.height;
+        
+        // 自适应边距和缩放
+        const padding = Math.min(displayWidth, displayHeight) * 0.1; // 10%边距
+        const availableWidth = displayWidth - 2 * padding;
+        const availableHeight = displayHeight - 2 * padding;
+        
+        // 保持正方形比例进行缩放
+        const scale = Math.min(availableWidth, availableHeight) / (size - 1);
+        
+        // 计算居中偏移
+        const offsetX = (displayWidth - (size - 1) * scale) / 2;
+        const offsetY = (displayHeight - (size - 1) * scale) / 2;
         
         return points.map(point => ({
-            x: point.x * scale + padding,
-            y: point.y * scale + padding
+            x: point.x * scale + offsetX,
+            y: point.y * scale + offsetY
         }));
     }
 
@@ -239,9 +252,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // 初始调整大小并绘制默认曲线
+    // 初始调整大小并绘制默认曲线（5阶白色快速动画）
     resizeCanvas();
-    hilbert.draw(4, '#2563eb', 2);
+    setTimeout(() => {
+        hilbert.animate(5, '#ffffff', 2, 5);
+    }, 500);
 
     // 监听窗口大小变化
     window.addEventListener('resize', resizeCanvas);
